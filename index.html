@@ -49,3 +49,95 @@ width:250px;
 
 </body>
 </html>
+export default function CobblemonGuideSite() {
+                  <h3 className="text-2xl font-semibold">{pokemon.name}</h3>
+                  <div className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300">#{String(pokemon.id).padStart(3, "0")}</div>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {pokemon.type.map((t) => (
+                    <span key={t} className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-200">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-5 space-y-3 text-sm text-slate-300">
+                  <p><span className="text-emerald-300">📍 產生地點：</span>{pokemon.location}</p>
+                  <p><span className="text-violet-300">🧬 進化條件：</span>{pokemon.evolution}</p>
+                  <p><span className="text-amber-300">🌍 biome：</span>{pokemon.biome}</p>
+                </div>
+                <div className="mt-5 grid grid-cols-3 gap-2 text-xs text-slate-300 sm:grid-cols-6">
+                  {Object.entries(pokemon.stats).map(([key, value]) => (
+                    <div key={key} className="rounded-2xl border border-white/10 bg-white/5 px-2 py-3 text-center">
+                      <div className="text-slate-400">{key.toUpperCase()}</div>
+                      <div className="mt-1 text-base font-semibold text-white">{value}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-14 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-7">
+            <div className="text-sm uppercase tracking-[0.2em] text-cyan-300">Type Chart</div>
+            <h2 className="mt-2 text-3xl font-bold">⚔️ 屬性相剋</h2>
+            <div className="mt-6 overflow-hidden rounded-3xl border border-white/10">
+              <div className="grid grid-cols-3 bg-slate-800 text-sm font-semibold text-slate-200">
+                <div className="px-4 py-3">攻擊屬性</div>
+                <div className="px-4 py-3">效果好</div>
+                <div className="px-4 py-3">效果差 / 免疫</div>
+              </div>
+              {typeChart.map((row) => (
+                <div key={row.attack} className="grid grid-cols-3 border-t border-white/10 text-sm text-slate-300">
+                  <div className="px-4 py-3 font-medium text-white">{row.attack}</div>
+                  <div className="px-4 py-3">{row.strong}</div>
+                  <div className="px-4 py-3">{row.weak}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-7">
+            <div className="text-sm uppercase tracking-[0.2em] text-amber-300">Biome Guide</div>
+            <h2 className="mt-2 text-3xl font-bold">🌍 biome 產生</h2>
+            <div className="mt-6 space-y-4">
+              {biomeGuide.map((item) => (
+                <div key={item.biome} className="rounded-2xl border border-white/10 bg-slate-900/70 p-4">
+                  <div className="font-semibold text-white">{item.biome}</div>
+                  <div className="mt-2 text-sm leading-6 text-slate-400">{item.notes}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-14 grid gap-6 md:grid-cols-3">
+          {[
+            {
+              title: "📍 產生地點",
+              desc: "可擴充成依地圖區域、時間、天氣、海拔、群系條件查詢。",
+            },
+            {
+              title: "🧬 進化條件",
+              desc: "可整理成等級進化、親密度進化、道具進化、交換進化、特定時間進化。",
+            },
+            {
+              title: "📊 種族值",
+              desc: "可加入總和、排序、熱門對戰推薦，做成表格或排行榜介面。",
+            },
+          ].map((card) => (
+            <div key={card.title} className="rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-950 p-6">
+              <h3 className="text-2xl font-semibold">{card.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-400">{card.desc}</p>
+            </div>
+          ))}
+        </section>
+      </main>
+
+      <footer className="border-t border-white/10 bg-slate-950 px-6 py-8 text-center text-sm text-slate-500">
+        Cobblemon Guide Site • 下一步可替換成你的真實寶可夢資料與完整攻略內容
+      </footer>
+    </div>
+  );
+}
